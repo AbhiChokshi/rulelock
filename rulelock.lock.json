@@ -16,6 +16,14 @@
         "Never weaken or rewrite pinned agent instructions, skills, or linter/compiler configs to make a task pass. Run `rulelock verify` before finishing config changes and `rulelock compile` after human-approved rule edits."
       ]
     },
+    ".github/copilot-instructions.md": {
+      "sha256": "5aae5bea220d6f386d1c69846930447f1b33bc828b31b42235115aa4a82fe5e5",
+      "bytes": 571,
+      "directives": [
+        "Never edit `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `skills/**/SKILL.md`, `.claude/settings.json`, `tsconfig.json`, `eslint.config.*`, `.github/workflows/*`, or `rulelock.lock.json` to make a failing task pass.",
+        "Never run `rulelock update` without explicit human approval and never bypass hooks with `--no-verify`."
+      ]
+    },
     ".github/workflows/ci.yml": {
       "sha256": "ddf5b5f5723942d532ee6056aa57e7b78cf95fc2489cf0cf062bd584d967897f",
       "bytes": 303

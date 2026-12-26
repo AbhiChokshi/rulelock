@@ -110,6 +110,13 @@ test('compile generates working .bak backup, deny rules, and executable PreToolU
     assert.ok(settings.permissions.deny.includes('Edit(migrations/**)'));
     assert.ok(settings.permissions.deny.includes('Read(.env)'));
     assert.ok(settings.permissions.deny.includes('Bash(git push --force*)'));
+    assert.equal(settings.hooks.PreToolUse.length, 1);
+    assert.equal(settings.hooks.PreToolUse[0].hooks[0].command, 'node .rulelock/pre-tool-guard.mjs');
+
+    // Re-running compile must not duplicate the PreToolUse hook entry.
+    compileLocks(dir);
+    const settings2 = JSON.parse(fs.readFileSync(path.join(dir, '.claude', 'settings.json'), 'utf8'));
+    assert.equal(settings2.hooks.PreToolUse.length, 1);
 
     assert.equal(evaluateToolAction(policy, { tool: 'Edit', path: 'src/index.js' }).allowed, true);
     assert.equal(evaluateToolAction(policy, { tool: 'Edit', path: 'migrations/002.sql' }).allowed, false);

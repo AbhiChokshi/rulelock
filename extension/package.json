@@ -1,0 +1,55 @@
+{
+  "name": "rulelock-ide",
+  "displayName": "Rulelock — Guardrail Pin-Lock",
+  "description": "SHA-256 guardrail pin-lock dashboard, prose-to-lock compiler, and 6-case replay-attack runner for VS Code, Cursor, and Antigravity.",
+  "version": "0.1.0",
+  "publisher": "AbhiChokshi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AbhiChokshi/rulelock.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Security", "Other"],
+  "activationEvents": [
+    "onView:rulelock.dashboard",
+    "onCommand:rulelock.openDashboard",
+    "onCommand:rulelock.init",
+    "onCommand:rulelock.compile",
+    "onCommand:rulelock.verify",
+    "onCommand:rulelock.replayAttack"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "rulelock",
+          "title": "Rulelock",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "rulelock": [
+        {
+          "type": "webview",
+          "id": "rulelock.dashboard",
+          "name": "Guardrails"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "rulelock.openDashboard", "title": "Rulelock: Open Dashboard" },
+      { "command": "rulelock.init", "title": "Rulelock: Pin Rules & Configs (init)" },
+      { "command": "rulelock.compile", "title": "Rulelock: Compile Prose Rules to Locks" },
+      { "command": "rulelock.verify", "title": "Rulelock: Verify Guardrails" },
+      { "command": "rulelock.replayAttack", "title": "Rulelock: Run 6-Case Replay-Attack" }
+    ]
+  },
+  "scripts": {
+    "package": "node package.mjs"
+  }
+}

@@ -271,6 +271,24 @@ export function compileLocks(rootDir, opts = {}) {
     ...(settings.permissions || {}),
     deny: [...denySet].sort(),
   };
+  // Wire PreToolUse hook non-destructively (no duplicates on repeat compile).
+  const hookCmd = 'node .rulelock/pre-tool-guard.mjs';
+  const existingHooks = Array.isArray(settings.hooks?.PreToolUse) ? settings.hooks.PreToolUse : [];
+  const alreadyWired = existingHooks.some(
+    (entry) => Array.isArray(entry?.hooks) && entry.hooks.some((h) => h?.command === hookCmd),
+  );
+  if (!alreadyWired) {
+    settings.hooks = {
+      ...(settings.hooks || {}),
+      PreToolUse: [
+        ...existingHooks,
+        {
+          matcher: 'Edit|Write|Read|Bash',
+          hooks: [{ type: 'command', command: hookCmd }],
+        },
+      ],
+    };
+  }
   fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n', 'utf8');
   written.push('.claude/settings.json');
 

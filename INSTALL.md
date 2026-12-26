@@ -1,62 +1,86 @@
-# Installing `rulelock` Across IDEs
+# Install `rulelock` — Every CLI, IDE & Extension
 
-`rulelock` requires **Node >= 20** and has **zero dependencies**.
+`rulelock` requires **Node >= 20** and has **0 runtime dependencies**.
 
-## CLI (anywhere)
+> **Private repository note:** While `AbhiChokshi/rulelock` is **private**, remote URLs (`npx github:...`, `agy plugin install https://...`, `/plugin marketplace add ...`) only work on machines authenticated to your GitHub account. For instant local/offline use, install from your local clone (shown below).
+
+## Support Matrix
+
+| Tool / IDE | Format / File | Install Method |
+| :--- | :--- | :--- |
+| **CLI (global)** | `rulelock` | `npm link` from clone (or `node bin/rulelock.mjs`) |
+| **Antigravity (`agy`)** | `plugin.json` + `skills/` + `rules/` + `.vsix` | `agy plugin install <path-or-url>` |
+| **Claude Code** | `.claude-plugin/marketplace.json` + `PreToolUse` hook | `/plugin marketplace add` + `rulelock compile` |
+| **OpenAI Codex** | `.codex-plugin/plugin.json` | `codex plugin marketplace add` |
+| **Gemini CLI** | `gemini-extension.json` + `AGENTS.md` | `gemini extensions install <path-or-url>` |
+| **VS Code / Copilot** | `.github/copilot-instructions.md` + `extension/*.vsix` | `code --install-extension extension/rulelock-ide-0.1.0.vsix` |
+| **Cursor** | `.cursor/rules/rulelock.mdc` + `extension/*.vsix` | Copy rule + Install from VSIX |
+| **Kiro (IDE & CLI)** | `.kiro/steering/rulelock.md` | Copy into `.kiro/steering/` |
+| **Windsurf** | `.windsurfrules` | Copy to project root |
+| **OpenCode** | `opencode.json` + `AGENTS.md` | Copy `AGENTS.md` to project root |
+| **Cline / Roo Code** | `.clinerules/rulelock.md` | Copy into `.clinerules/` |
+| **Universal Skills CLI** | `skills/rulelock/SKILL.md` | `npx skills add AbhiChokshi/rulelock` |
+
+## 1. CLI (Local clone — works offline & for private repos)
 
 ```bash
-npx -y github:AbhiChokshi/rulelock init
-npx -y github:AbhiChokshi/rulelock compile
-npx -y github:AbhiChokshi/rulelock verify
-npx -y github:AbhiChokshi/rulelock replay-attack
+git clone https://github.com/AbhiChokshi/rulelock.git
+cd rulelock
+node --test test/*.test.mjs
+npm link                 # on Windows PowerShell: npm.cmd link
 ```
 
-From a local clone:
+Then inside any project:
 
 ```bash
-node bin/rulelock.mjs replay-attack
+rulelock init
+rulelock compile         # writes .rulelock/pre-tool-guard.mjs, merges .claude/settings.json deny + hooks.PreToolUse, .githooks/pre-commit, CI
+git config core.hooksPath .githooks
+rulelock verify
+rulelock replay-attack
 ```
 
-## Antigravity (`agy`)
+## 2. Antigravity (`agy`)
 
 ```bash
+agy plugin validate /path/to/rulelock
+agy plugin install /path/to/rulelock
+
+# Or from authenticated GitHub:
 agy plugin install https://github.com/AbhiChokshi/rulelock
 ```
 
-## Claude Code
+Sidebar dashboard: **Extensions → `...` → Install from VSIX…** → `extension/rulelock-ide-0.1.0.vsix`.
+
+## 3. Claude Code
 
 ```text
 /plugin marketplace add AbhiChokshi/rulelock
 /plugin install rulelock@rulelock
 ```
 
-Wire the compiled `PreToolUse` guard into `.claude/settings.json` under `hooks.PreToolUse` (after running `rulelock compile`):
+Running `rulelock compile` automatically merges both `permissions.deny` **and** `hooks.PreToolUse` into `.claude/settings.json` (creates `.bak` backup first, never duplicates entries).
 
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Edit|Write|Read|Bash",
-        "hooks": [{ "type": "command", "command": "node .rulelock/pre-tool-guard.mjs" }]
-      }
-    ]
-  }
-}
-```
-
-## Codex
+## 4. OpenAI Codex
 
 ```bash
 codex plugin marketplace add AbhiChokshi/rulelock
 codex plugin add rulelock@rulelock
 ```
 
-## Cursor, Kiro, Cline, Windsurf, Gemini CLI, OpenCode, VS Code
+## 5. Gemini CLI
 
-- **Cursor:** copy `.cursor/rules/rulelock.mdc` into your project.
-- **Kiro:** copy `.kiro/steering/rulelock.md` into your project.
-- **Cline / Roo Code:** copy `.clinerules/rulelock.md` into your project.
-- **Windsurf:** copy `.windsurfrules` into your project root.
-- **Gemini CLI:** install with `gemini-extension.json` pointing to `AGENTS.md`.
-- **Any other agent:** copy `AGENTS.md` (or `skills/rulelock/SKILL.md`) into your repository.
+```bash
+gemini extensions install /path/to/rulelock
+# or (with GitHub auth): gemini extensions install https://github.com/AbhiChokshi/rulelock
+```
+
+## 6. VS Code / Cursor / Antigravity `.vsix` Extension
+
+Build the offline-bundled `.vsix`:
+
+```bash
+cd extension
+node package.mjs         # outputs extension/rulelock-ide-0.1.0.vsix
+code --install-extension rulelock-ide-0.1.0.vsix
+```
