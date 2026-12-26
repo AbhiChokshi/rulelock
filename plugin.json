@@ -1,0 +1,11 @@
+{
+  "name": "rulelock",
+  "version": "0.1.0",
+  "description": "SHA-256 guardrail pin-lock, semantic weakening detector, prose-to-lock compiler, cross-IDE PreToolUse hook, and 6-case red-team self-test.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Pin this repository's agent rules and configs with rulelock and run replay-attack",
+    "Compile AGENTS.md and CLAUDE.md prose rules into deterministic deny lists and hooks",
+    "Verify whether any agent rules, tsconfig strictness, or CI scripts have drifted"
+  ]
+}

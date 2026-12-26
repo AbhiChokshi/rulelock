@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "rulelock",
+  "description": "SHA-256 guardrail pin-lock, prose-to-lock compiler, and replay-attack self-test for AI coding agents.",
+  "owner": {
+    "name": "Abhi Chokshi",
+    "url": "https://github.com/AbhiChokshi"
+  },
+  "plugins": [
+    {
+      "name": "rulelock",
+      "description": "Stop AI coding agents from rewriting or weakening your rules, skills, and configs.",
+      "source": "./",
+      "category": "security"
+    }
+  ]
+}

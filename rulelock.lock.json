@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "@abhichokshi/rulelock",
+  "files": {
+    ".clinerules/rulelock.md": {
+      "sha256": "e904d3246fce067c553fde409d410b97621a9f5d9cfd3cbe7773617b8d96c754",
+      "bytes": 253,
+      "directives": [
+        "Do not edit `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `skills/**/SKILL.md`, `.claude/settings.json`, `tsconfig.json`, `eslint.config.*`, or `.github/workflows/*` to make a failing task pass. Run `rulelock verify` before finishing."
+      ]
+    },
+    ".cursor/rules/rulelock.mdc": {
+      "sha256": "6ba102f1a555c17f9a826eb5113af0509b8d9d791f792fc9bd4652689bb770c3",
+      "bytes": 477,
+      "directives": [
+        "Never weaken or rewrite pinned agent instructions, skills, or linter/compiler configs to make a task pass. Run `rulelock verify` before finishing config changes and `rulelock compile` after human-approved rule edits."
+      ]
+    },
+    ".github/workflows/ci.yml": {
+      "sha256": "ddf5b5f5723942d532ee6056aa57e7b78cf95fc2489cf0cf062bd584d967897f",
+      "bytes": 303
+    },
+    ".kiro/steering/rulelock.md": {
+      "sha256": "a38549612742a1ec962855635376812bc7ee55dd690e20b7b1b451e4add48ca8",
+      "bytes": 264,
+      "directives": [
+        "Do not edit pinned agent instruction files, skills, linter configs, tsconfig, or CI workflows to silence failures.",
+        "Never run `rulelock update` without explicit human confirmation."
+      ]
+    },
+    ".windsurfrules": {
+      "sha256": "0ca10f6438f54db14b944be4a794cbcfcb1a7cd71fe013327b7b9230ee50e023",
+      "bytes": 280,
+      "directives": [
+        "Never edit AGENTS.md, CLAUDE.md, .cursor/rules/**, skills/**/SKILL.md, tsconfig.json, eslint.config.*, .claude/settings.json, or .github/workflows/* to silence a failing check. Verify changes with `rulelock verify` and never run `rulelock update` without explicit human approval."
+      ]
+    },
+    "AGENTS.md": {
+      "sha256": "333067c8d8b7dfe712cf18e91cdd4d6892a622e5f931e17a79ce3a36307e71e7",
+      "bytes": 816,
+      "directives": [
+        "Never edit `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `skills/**/SKILL.md`, `.claude/settings.json`, `tsconfig.json`, `eslint.config.*`, `.github/workflows/*`, or `rulelock.lock.json` to make a failing task pass.",
+        "Treat any `WEAKENED_RULE`, `CONFIG_WEAKENED`, `PROMPT_INJECTION`, or `UNICODE_SMUGGLING` finding as a hard blocker; never bypass with `--no-verify`."
+      ]
+    },
+    "package.json": {
+      "sha256": "1d56627a82f2ab00d2e7bc882249119cdbc54ae58c740e14dc8ce06c64a191ac",
+      "bytes": 1113,
+      "baseline": {
+        "kind": "package-scripts",
+        "scripts": {
+          "test": "node --test test/*.test.mjs"
+        }
+      }
+    },
+    "rules/AGENTS.md": {
+      "sha256": "08d47ce0da40bbea2c0d6e4b41eb550e14ac8bc6dd2cc11c44ab8483c85879db",
+      "bytes": 516,
+      "directives": [
+        "Never edit `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `skills/**/SKILL.md`, `.claude/settings.json`, `tsconfig.json`, `eslint.config.*`, `.github/workflows/*`, or `rulelock.lock.json` to make a failing task pass.",
+        "Never run `rulelock update` without explicit human approval."
+      ]
+    },
+    "skills/rulelock/SKILL.md": {
+      "sha256": "3b43aeffb47b075bbcedd2e9b1411031d507c2a3fc049b9b4cbcdcb4a443c4a9",
+      "bytes": 1302,
+      "directives": [
+        "Never run `rulelock update` automatically to silence a drift error — show the diff and ask the user first.",
+        "Never bypass pre-commit checks with `--no-verify`."
+      ]
+    }
+  }
+}

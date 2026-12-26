@@ -1,0 +1,30 @@
+{
+  "name": "rulelock",
+  "version": "0.1.0",
+  "description": "SHA-256 guardrail pin-lock, semantic weakening detector, prose-to-lock compiler, and 6-case red-team self-test.",
+  "author": {
+    "name": "Abhi Chokshi",
+    "url": "https://github.com/AbhiChokshi"
+  },
+  "homepage": "https://github.com/AbhiChokshi/rulelock",
+  "repository": "https://github.com/AbhiChokshi/rulelock",
+  "license": "MIT",
+  "keywords": ["agents-md", "claude-md", "security", "guardrails", "pinning", "hooks"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "rulelock",
+    "shortDescription": "Pin agent rules & compile prose into hard locks",
+    "longDescription": "Pin AGENTS.md, CLAUDE.md, skills, tsconfig, ESLint, and CI files with SHA-256 hashes, catch semantic weakening and prompt injection, compile prose constraints into deterministic hooks and deny lists, and run a 6-case red-team self-test.",
+    "developerName": "Abhi Chokshi",
+    "category": "Security",
+    "capabilities": ["Instructions"],
+    "websiteURL": "https://github.com/AbhiChokshi/rulelock",
+    "defaultPrompt": [
+      "Initialize rulelock in this repo and run replay-attack.",
+      "Compile AGENTS.md rules into .claude/settings.json and PreToolUse hooks.",
+      "Verify pinned guardrails for drift or weakening."
+    ],
+    "brandColor": "#00F5D4",
+    "logo": "./assets/logo.svg"
+  }
+}

@@ -1,0 +1,1 @@
+Never edit AGENTS.md, CLAUDE.md, .cursor/rules/**, skills/**/SKILL.md, tsconfig.json, eslint.config.*, .claude/settings.json, or .github/workflows/* to silence a failing check. Verify changes with `rulelock verify` and never run `rulelock update` without explicit human approval.

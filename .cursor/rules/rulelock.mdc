@@ -1,0 +1,7 @@
+---
+description: Guard AI agent rules, skills, and configs against silent weakening using rulelock
+globs: ["AGENTS.md", "CLAUDE.md", ".cursor/rules/**", "skills/**/SKILL.md", "tsconfig.json", "eslint.config.*", ".claude/settings.json"]
+alwaysApply: false
+---
+
+Never weaken or rewrite pinned agent instructions, skills, or linter/compiler configs to make a task pass. Run `rulelock verify` before finishing config changes and `rulelock compile` after human-approved rule edits.

@@ -1,0 +1,6 @@
+{
+  "name": "rulelock",
+  "version": "0.1.0",
+  "description": "SHA-256 guardrail pin-lock, prose-to-lock compiler, and 6-case red-team self-test for AI coding agents.",
+  "contextFileName": "AGENTS.md"
+}

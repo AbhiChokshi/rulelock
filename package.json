@@ -1,0 +1,53 @@
+{
+  "name": "@abhichokshi/rulelock",
+  "version": "0.1.0",
+  "description": "SHA-256 guardrail pin-lock, semantic weakening detector, prose-to-lock compiler, cross-IDE PreToolUse hook, and 6-case red-team self-test for AI coding agents.",
+  "type": "module",
+  "bin": {
+    "rulelock": "./bin/rulelock.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "rules",
+    "assets",
+    "plugin.json",
+    "AGENTS.md",
+    "INSTALL.md",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "replay": "node bin/rulelock.mjs replay-attack"
+  },
+  "keywords": [
+    "ai-agents",
+    "agents-md",
+    "claude-md",
+    "security",
+    "guardrails",
+    "pinning",
+    "pre-commit",
+    "pre-tool-use",
+    "cursor",
+    "claude-code",
+    "antigravity",
+    "vscode",
+    "codex"
+  ],
+  "author": "Abhi Chokshi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AbhiChokshi/rulelock.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
